@@ -1,0 +1,34 @@
+[project]
+name = "pfeed-yfinance"
+version = "0.0.1.dev1"
+description = "Yahoo Finance data source plugin for pfeed"
+readme = "README.md"
+authors = [
+    { name = "softwareentrepreneer", email = "softwareentrepreneer+pfeed-yfinance@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pfeed>=0.0.27",
+    "yfinance>=1.9.0",
+]
+
+[project.entry-points."pfeed.sources"]
+yfinance = "pfeed_yfinance:YahooFinance"
+
+[tool.uv]
+# FIXME: set it back to "14 days" when the package is stable
+exclude-newer = "0 days"
+exclude-newer-package = { uv_build = false, pfund-blocks = false, pfund-kit = false, pfeed = false }
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.pytest]
+markers = [
+    "network: Run tests that call Yahoo Finance's real servers",
+    "rate_limit: Run tests that can be rate-limited",
+]
+strict_markers = true
+addopts = ["--import-mode=importlib"]
+testpaths = ["tests"]
